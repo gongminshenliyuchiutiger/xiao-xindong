@@ -569,6 +569,25 @@
       font-weight: 600;
       color: #94A3B8;
     }
+    .footer-fb-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      margin-left: 6px;
+      padding-left: 10px;
+      border-left: 1px solid #334155;
+      color: #64748B;
+      font-size: 12px;
+      font-weight: 500;
+      text-decoration: none;
+      transition: color 0.2s ease, opacity 0.2s ease;
+    }
+    .footer-fb-link:hover {
+      color: #94A3B8;
+    }
+    .footer-fb-link i {
+      font-size: 13px;
+    }
     .footer-nav {
       display: flex;
       align-items: center;
@@ -868,6 +887,157 @@
     .svg-breathe { transform-box: fill-box; transform-origin: center; animation: animBreathe 4s infinite ease-in-out; }
     .svg-slide-x { transform-box: fill-box; animation: animSlideRight 2.2s infinite ease-in-out; }
     .svg-bar { transform-box: fill-box; transform-origin: bottom; animation: animBarGrow 1.8s infinite ease-in-out; }
+    @keyframes animEmoFloat {
+      0% { opacity: 0; transform: translateY(14px) scale(0.85); }
+      14% { opacity: 1; transform: translateY(0px) scale(1); }
+      68% { opacity: 0.98; transform: translateY(-6px) scale(1.02); }
+      88% { opacity: 0; transform: translateY(-13px) scale(0.94); }
+      100% { opacity: 0; transform: translateY(14px) scale(0.85); }
+    }
+    .svg-emo {
+      transform-box: fill-box;
+      transform-origin: center;
+      opacity: 0;
+      animation: animEmoFloat 6.6s infinite ease-in-out both;
+    }
+    .svg-emo-1 { animation-delay: 0.2s; }
+    .svg-emo-2 { animation-delay: 1.3s; }
+    .svg-emo-3 { animation-delay: 2.4s; }
+    .svg-emo-4 { animation-delay: 3.5s; }
+    .svg-emo-5 { animation-delay: 4.6s; }
+    .svg-emo-6 { animation-delay: 5.7s; }
+    @keyframes animPulseSoft {
+      0%, 100% { transform: scale(1); opacity: 0.85; }
+      50% { transform: scale(1.16); opacity: 1; }
+    }
+    .svg-pulse-soft {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: animPulseSoft 2s infinite ease-in-out;
+    }
+    .svg-fa {
+      font-family: "Font Awesome 6 Free";
+      font-weight: 900;
+    }
+
+    /* 第 16 頁 3 分鐘微課知識圖卡樣式與動畫 */
+    @keyframes microcardEnter {
+      0% { opacity: 0; transform: translateX(18px) scale(0.98); }
+      100% { opacity: 1; transform: translateX(0) scale(1); }
+    }
+    @keyframes cardShimmer {
+      0% { transform: translateX(-120%) skewX(-20deg); }
+      100% { transform: translateX(220%) skewX(-20deg); }
+    }
+    @keyframes progressSweep {
+      0% { width: 0%; }
+      100% { width: 100%; }
+    }
+    .microcard-deck {
+      background: #0F172A;
+      border: 1.5px solid #1D4ED8;
+      border-radius: 16px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      position: relative;
+      overflow: hidden;
+      flex: 1;
+    }
+    .microcard-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .microcard-tabs {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .microcard-tab {
+      padding: 4px 11px;
+      border-radius: 999px;
+      border: 1px solid #334155;
+      background: #1E293B;
+      color: #94A3B8;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+    .microcard-tab.active {
+      background: #2563EB;
+      border-color: #60A5FA;
+      color: #FFFFFF;
+      box-shadow: 0 0 12px rgba(59, 130, 246, 0.45);
+    }
+    .microcard-nav {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .microcard-btn {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: 1px solid #334155;
+      background: #1E293B;
+      color: #CBD5E1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 12px;
+      transition: all 0.2s ease;
+    }
+    .microcard-btn:hover {
+      background: #2563EB;
+      color: #FFFFFF;
+      border-color: #60A5FA;
+    }
+    .microcard-progress-track {
+      width: 100%;
+      height: 4px;
+      border-radius: 999px;
+      background: #1E293B;
+      overflow: hidden;
+    }
+    .microcard-progress-bar {
+      height: 100%;
+      background: linear-gradient(90deg, #38BDF8, #818CF8);
+      border-radius: 999px;
+      animation: progressSweep 5.5s linear infinite;
+    }
+    .microcard-deck.paused .microcard-progress-bar {
+      animation-play-state: paused;
+    }
+    .microcard-slide {
+      display: none;
+      flex-direction: column;
+      gap: 12px;
+      position: relative;
+      overflow: hidden;
+      border-radius: 12px;
+      padding: 14px;
+      background: linear-gradient(145deg, #1E293B 0%, #0F172A 100%);
+      border: 1.5px solid #334155;
+    }
+    .microcard-slide.active {
+      display: flex;
+      animation: microcardEnter 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    .microcard-slide::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 40%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.06), transparent);
+      animation: cardShimmer 4.5s infinite;
+      pointer-events: none;
+    }
 
 
     /* 第 18 頁內建互動快問快答遊戲樣式 */
@@ -1297,6 +1467,38 @@
               <text x="73" y="33" font-size="11.5" font-weight="bold" fill="#FFFFFF" text-anchor="middle">水面上：外顯行為</text>
               <rect x="14" y="156" width="126" height="26" rx="13" fill="#0D9488"/>
               <text x="77" y="173" font-size="11.5" font-weight="bold" fill="#FFFFFF" text-anchor="middle">水面下：隱藏情緒</text>
+
+              <!-- 水面下：動態浮現的可能情緒 -->
+              <g class="svg-emo svg-emo-1">
+                <rect x="252" y="162" width="88" height="24" rx="12" fill="#0F172A" fill-opacity="0.82" stroke="#5EEAD4" stroke-width="1.3"/>
+                <circle cx="264" cy="174" r="3" fill="#5EEAD4"/>
+                <text x="300" y="178" font-size="11" font-weight="bold" fill="#F8FAFC" text-anchor="middle">紓壓渴望</text>
+              </g>
+              <g class="svg-emo svg-emo-2">
+                <rect x="64" y="210" width="88" height="24" rx="12" fill="#0F172A" fill-opacity="0.82" stroke="#FB7185" stroke-width="1.3"/>
+                <circle cx="76" cy="222" r="3" fill="#FB7185"/>
+                <text x="112" y="226" font-size="11" font-weight="bold" fill="#F8FAFC" text-anchor="middle">焦慮煩躁</text>
+              </g>
+              <g class="svg-emo svg-emo-3">
+                <rect x="226" y="236" width="106" height="24" rx="12" fill="#0F172A" fill-opacity="0.82" stroke="#FBBF24" stroke-width="1.3"/>
+                <circle cx="238" cy="248" r="3" fill="#FBBF24"/>
+                <text x="284" y="252" font-size="11" font-weight="bold" fill="#F8FAFC" text-anchor="middle">FOMO 怕錯過</text>
+              </g>
+              <g class="svg-emo svg-emo-4">
+                <rect x="74" y="274" width="88" height="24" rx="12" fill="#0F172A" fill-opacity="0.82" stroke="#FBBF24" stroke-width="1.3"/>
+                <circle cx="86" cy="286" r="3" fill="#FBBF24"/>
+                <text x="122" y="290" font-size="11" font-weight="bold" fill="#F8FAFC" text-anchor="middle">補償心理</text>
+              </g>
+              <g class="svg-emo svg-emo-5">
+                <rect x="234" y="302" width="88" height="24" rx="12" fill="#0F172A" fill-opacity="0.82" stroke="#5EEAD4" stroke-width="1.3"/>
+                <circle cx="246" cy="314" r="3" fill="#5EEAD4"/>
+                <text x="282" y="318" font-size="11" font-weight="bold" fill="#F8FAFC" text-anchor="middle">想被認同</text>
+              </g>
+              <g class="svg-emo svg-emo-6">
+                <rect x="146" y="342" width="88" height="24" rx="12" fill="#0F172A" fill-opacity="0.82" stroke="#FB7185" stroke-width="1.3"/>
+                <circle cx="158" cy="354" r="3" fill="#FB7185"/>
+                <text x="194" y="358" font-size="11" font-weight="bold" fill="#F8FAFC" text-anchor="middle">空虛孤單</text>
+              </g>
             </svg>
           </div>
 
@@ -1366,6 +1568,41 @@
               <li><i class="fa-solid fa-1" style="color:var(--teal);"></i><span><strong>Step 1｜</strong>兩人一組，自由分享冰山底下的情緒需求，給予傾聽與同理。</span></li>
               <li><i class="fa-solid fa-2" style="color:var(--teal);"></i><span><strong>Step 2｜</strong>在學習單寫下一項「不花錢」的健康替代方案，滿足同樣的情緒需求。</span></li>
             </ul>
+            <!-- 兩人分享 × 非購物替代方案 動畫示意圖 -->
+            <svg class="svg-frame" viewBox="0 0 420 116" xmlns="http://www.w3.org/2000/svg" style="max-width:100%; background:linear-gradient(135deg,#F0FDFA 0%,#ECFDF5 100%); border:1.5px solid #99F6E4; border-radius:12px;" aria-label="兩人分享與非購物替代方案流程動畫示意圖">
+              <!-- Step 1：兩人傾聽與同理 -->
+              <rect x="14" y="14" width="150" height="88" rx="12" fill="#FFFFFF" stroke="#5EEAD4" stroke-width="1.5"/>
+              <!-- 人物 A -->
+              <circle cx="54" cy="48" r="11" fill="#0D9488"/>
+              <path d="M38 74 C38 62 70 62 70 74 Z" fill="#0D9488" opacity="0.88"/>
+              <!-- 人物 B -->
+              <circle cx="124" cy="48" r="11" fill="#FB7185"/>
+              <path d="M108 74 C108 62 140 62 140 74 Z" fill="#FB7185" opacity="0.88"/>
+              <!-- 中間對話與同理愛心 -->
+              <path class="svg-sway" d="M74 36 H104 A5 5 0 0 1 109 41 V49 A5 5 0 0 1 104 54 H92 L88 59 L84 54 H74 A5 5 0 0 1 69 49 V41 A5 5 0 0 1 74 36 Z" fill="#CCFBF1" stroke="#0D9488" stroke-width="1.2"/>
+              <path class="svg-pulse-soft" d="M89 49 C89 49 82 44.5 82 41.2 C82 39.4 83.5 38 85.3 38 C86.8 38 88 38.9 89 40.2 C90 38.9 91.2 38 92.7 38 C94.5 38 96 39.4 96 41.2 C96 44.5 89 49 89 49 Z" fill="#F43F5E"/>
+              <text x="89" y="92" font-size="10.5" font-weight="800" fill="#0F766E" text-anchor="middle">① 傾聽與同理情緒</text>
+
+              <!-- 轉換流動箭頭 -->
+              <g class="svg-slide-x">
+                <line x1="176" y1="56" x2="216" y2="56" stroke="#0D9488" stroke-width="3" stroke-linecap="round"/>
+                <polyline points="208,49 218,56 208,63" fill="none" stroke="#0D9488" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+              </g>
+              <text x="200" y="42" font-size="9.5" font-weight="800" fill="#0D9488" text-anchor="middle">轉化需求</text>
+
+              <!-- Step 2：不花錢健康替代方案 -->
+              <rect x="236" y="14" width="170" height="88" rx="12" fill="#FFFFFF" stroke="#14B8A6" stroke-width="1.5"/>
+              <circle class="svg-breathe" cx="282" cy="52" r="22" fill="#FEF3C7" opacity="0.85"/>
+              <!-- 創意點子燈泡 -->
+              <path class="svg-pulse-soft" d="M282 35 C274 35 269 40.5 269 47 C269 51.5 272 54.5 274.5 57.5 C275.5 58.8 276 60 276 61.5 H288 C288 60 288.5 58.8 289.5 57.5 C292 54.5 295 51.5 295 47 C295 40.5 290 35 282 35 Z" fill="#FBBF24" stroke="#D97706" stroke-width="1.4"/>
+              <rect x="277" y="63" width="10" height="4" rx="2" fill="#64748B"/>
+              <!-- 右側 $0 替代標籤 -->
+              <rect x="314" y="34" width="76" height="22" rx="11" fill="#0D9488"/>
+              <text x="352" y="49" font-size="10.5" font-weight="900" fill="#FFFFFF" text-anchor="middle">$0 健康替代</text>
+              <rect x="314" y="61" width="76" height="16" rx="8" fill="#CCFBF1"/>
+              <text x="352" y="72.5" font-size="9" font-weight="800" fill="#0F766E" text-anchor="middle">混搭・運動・聊天</text>
+              <text x="321" y="92" font-size="10.5" font-weight="800" fill="#0F766E" text-anchor="middle">② 不花錢也滿足自己</text>
+            </svg>
             <div class="card tint-teal" style="box-shadow:none; margin-top:auto;">
               <div style="font-size:14px; font-weight:800; color:var(--teal);"><i class="fa-solid fa-wand-magic-sparkles"></i> 替代方案範例</div>
               <ul class="list-clean" style="font-size:14px;">
@@ -1565,6 +1802,31 @@
           <div class="card dark-card" style="border:2px solid var(--coral);">
             <div><span class="badge badge-coral"><i class="fa-solid fa-server"></i> 權力與資訊【強勢方】</span></div>
             <h3 class="card-title" style="font-size:21px;">跨國數位平臺 × 商業廣告商</h3>
+            <!-- 強勢方：演算法雷達與全天候投放動畫示意 -->
+            <svg class="svg-frame" viewBox="0 0 360 72" xmlns="http://www.w3.org/2000/svg" style="max-width:100%; background:rgba(15,23,42,0.65); border:1px solid #334155; border-radius:10px;" aria-label="大數據演算法與全天候精準投放動畫示意">
+              <circle class="svg-breathe" cx="42" cy="36" r="22" fill="#F43F5E" opacity="0.22"/>
+              <rect x="24" y="18" width="36" height="36" rx="8" fill="#1E293B" stroke="#FB7185" stroke-width="1.6"/>
+              <rect x="31" y="25" width="22" height="5" rx="2" fill="#FB7185"/>
+              <rect x="31" y="34" width="22" height="5" rx="2" fill="#F43F5E"/>
+              <rect x="31" y="43" width="14" height="5" rx="2" fill="#FDA4AF"/>
+              <!-- 動態數據條 -->
+              <rect class="svg-bar" x="78" y="28" width="6" height="24" rx="3" fill="#FB7185"/>
+              <rect class="svg-bar" style="animation-delay:0.25s" x="88" y="20" width="6" height="32" rx="3" fill="#F43F5E"/>
+              <rect class="svg-bar" style="animation-delay:0.5s" x="98" y="24" width="6" height="28" rx="3" fill="#FBBF24"/>
+              <text x="91" y="64" font-size="8.5" font-weight="700" fill="#FDA4AF" text-anchor="middle">數據追蹤</text>
+              <!-- 精準投放箭頭 -->
+              <g class="svg-slide-x">
+                <line x1="120" y1="36" x2="176" y2="36" stroke="#FB7185" stroke-width="2.5" stroke-dasharray="5 4"/>
+                <polyline points="170,30 179,36 170,42" fill="none" stroke="#FB7185" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+              </g>
+              <text x="152" y="24" font-size="8.5" font-weight="800" fill="#FBBF24" text-anchor="middle">24H 精準推播</text>
+              <!-- 紅點誘惑與演算法標籤 -->
+              <rect x="196" y="14" width="150" height="44" rx="10" fill="#1E293B" stroke="#F43F5E" stroke-width="1.4"/>
+              <text x="256" y="32" font-size="10.5" font-weight="800" fill="#FFFFFF" text-anchor="middle">限時倒數・無限滑動</text>
+              <text x="256" y="47" font-size="9.5" font-weight="700" fill="#CBD5E1" text-anchor="middle">演算法讀心術啟動中</text>
+              <circle class="svg-pulse-soft" cx="336" cy="18" r="10" fill="#F43F5E"/>
+              <text x="336" y="21.5" font-size="8.5" font-weight="900" fill="#FFFFFF" text-anchor="middle">99+</text>
+            </svg>
             <ul class="list-clean" style="color:#E2E8F0;">
               <li><i class="fa-solid fa-database" style="color:var(--coral);"></i><span><strong>大數據演算法：</strong>精準追蹤你的停留秒數、搜尋紀錄與情緒低潮時段。</span></li>
               <li><i class="fa-solid fa-user-gear" style="color:var(--coral);"></i><span><strong>頂尖行為心理學團隊：</strong>精心設計紅點通知、無限滑動與結帳誘導介面。</span></li>
@@ -1577,6 +1839,26 @@
           <div class="card" style="border:2px solid var(--teal);">
             <div><span class="badge badge-teal"><i class="fa-solid fa-user"></i> 權力與資訊【弱勢方】</span></div>
             <h3 class="card-title" style="font-size:21px;">單一個別消費者（我們）</h3>
+            <!-- 弱勢方：單一消費者注意力有限動畫示意 -->
+            <svg class="svg-frame" viewBox="0 0 360 72" xmlns="http://www.w3.org/2000/svg" style="max-width:100%; background:#F0FDFA; border:1px solid #99F6E4; border-radius:10px;" aria-label="單一消費者注意力有限與防衛低點動畫示意">
+              <!-- 單一手機用戶 -->
+              <rect x="22" y="14" width="34" height="44" rx="7" fill="#FFFFFF" stroke="#0D9488" stroke-width="2"/>
+              <circle cx="39" cy="30" r="6" fill="#0D9488"/>
+              <path d="M29 47 C29 39 49 39 49 47 Z" fill="#0D9488" opacity="0.85"/>
+              <text x="39" y="67" font-size="8.5" font-weight="800" fill="#0F766E" text-anchor="middle">單一個體</text>
+              <!-- 注意力電量低 -->
+              <rect x="74" y="18" width="118" height="36" rx="9" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.3"/>
+              <text x="133" y="32" font-size="9.5" font-weight="800" fill="#334155" text-anchor="middle">剩餘注意力 &amp; 理智防線</text>
+              <rect x="86" y="39" width="94" height="8" rx="4" fill="#E2E8F0"/>
+              <rect class="svg-pulse-soft" x="86" y="39" width="24" height="8" rx="4" fill="#F59E0B"/>
+              <text x="133" y="67" font-size="8.5" font-weight="700" fill="#D97706" text-anchor="middle">放空時防衛降至最低</text>
+              <!-- 誘惑通知搖晃干擾 -->
+              <g class="svg-sway">
+                <rect x="210" y="16" width="132" height="40" rx="10" fill="#FFF1F2" stroke="#FB7185" stroke-width="1.4"/>
+                <text x="276" y="33" font-size="10" font-weight="800" fill="#E11D48" text-anchor="middle">FOMO：再不買就沒了!</text>
+                <text x="276" y="47" font-size="9" font-weight="700" fill="#64748B" text-anchor="middle">難即時查證・易衝動下單</text>
+              </g>
+            </svg>
             <ul class="list-clean">
               <li><i class="fa-solid fa-robot" style="color:var(--teal);"></i><span><strong>自動導航的情緒直覺：</strong>滑手機放空時，防衛機制處於最低點。</span></li>
               <li><i class="fa-solid fa-hourglass" style="color:var(--teal);"></i><span><strong>有限的注意力與時間：</strong>難以即時查證商品真實品質與價格歷史。</span></li>
@@ -1609,14 +1891,46 @@
         <div class="grid-3">
           <div class="card top-coral">
             <h3 class="card-title" style="color:var(--coral);"><i class="fa-solid fa-icicles"></i> 01 看見冰山</h3>
+            <svg class="svg-frame" viewBox="0 0 220 76" xmlns="http://www.w3.org/2000/svg" style="background:linear-gradient(180deg,#F1F5F9 0%,#F1F5F9 38%,#0E7490 38%,#0F172A 100%); border-radius:10px;" aria-label="看見冰山動畫示意">
+              <polygon points="110,10 88,30 132,30" fill="#FFFFFF"/>
+              <polygon points="88,30 62,56 110,70 158,56 132,30" fill="#2DD4BF" opacity="0.88"/>
+              <line x1="8" y1="30" x2="212" y2="30" stroke="#FFFFFF" stroke-width="1.5" stroke-dasharray="4 3" opacity="0.85"/>
+              <circle class="svg-breathe" cx="92" cy="49" r="9" fill="#FB7185" opacity="0.55"/>
+              <circle class="svg-bokeh-2" cx="132" cy="52" r="10" fill="#FBBF24" opacity="0.5"/>
+              <text x="44" y="22" font-size="9" font-weight="800" fill="#E11D48" text-anchor="middle">外顯購買</text>
+              <text x="176" y="54" font-size="9" font-weight="800" fill="#99F6E4" text-anchor="middle">隱藏情緒</text>
+            </svg>
             <p style="font-size:15.5px; line-height:1.6;">消費行為只是冰山一角，水面下藏著紓壓、歸屬感與 FOMO 等真實情緒需求。</p>
           </div>
           <div class="card top-amber">
             <h3 class="card-title" style="color:var(--amber);"><i class="fa-solid fa-hand-holding-heart"></i> 02 自我寬容</h3>
+            <svg class="svg-frame" viewBox="0 0 220 76" xmlns="http://www.w3.org/2000/svg" style="background:#FFFBEB; border:1px solid #FDE68A; border-radius:10px;" aria-label="自我寬容動畫示意">
+              <circle class="svg-breathe" cx="110" cy="36" r="24" fill="#FDE68A" opacity="0.7"/>
+              <path class="svg-pulse-soft" d="M110 49 C110 49 93 38 93 28.5 C93 23.5 97 20 101.5 20 C105 20 108 22 110 25.5 C112 22 115 20 118.5 20 C123 20 127 23.5 127 28.5 C127 38 110 49 110 49 Z" fill="#F43F5E"/>
+              <rect x="20" y="26" width="54" height="22" rx="11" fill="#FFFFFF" stroke="#F59E0B" stroke-width="1.2"/>
+              <text x="47" y="40" font-size="9" font-weight="800" fill="#B45309" text-anchor="middle">零自責</text>
+              <rect x="146" y="26" width="58" height="22" rx="11" fill="#FFFFFF" stroke="#0D9488" stroke-width="1.2"/>
+              <text x="175" y="40" font-size="9" font-weight="800" fill="#0F766E" text-anchor="middle">$0 替代</text>
+            </svg>
             <p style="font-size:15.5px; line-height:1.6;">衝動是人類大腦的自然反應，以無批判態度溫柔接納自己，並尋找非購物替代方案。</p>
           </div>
           <div class="card top-teal">
             <h3 class="card-title" style="color:var(--teal);"><i class="fa-solid fa-chess-knight"></i> 03 認清結構</h3>
+            <svg class="svg-frame" viewBox="0 0 220 76" xmlns="http://www.w3.org/2000/svg" style="background:#F0FDFA; border:1px solid #99F6E4; border-radius:10px;" aria-label="認清結構與奪回自主權動畫示意">
+              <!-- 大數據端 -->
+              <rect x="18" y="20" width="46" height="36" rx="8" fill="#1E293B"/>
+              <rect class="svg-bar" x="27" y="30" width="6" height="18" rx="2" fill="#FB7185"/>
+              <rect class="svg-bar" style="animation-delay:0.3s" x="38" y="26" width="6" height="22" rx="2" fill="#FBBF24"/>
+              <rect class="svg-bar" style="animation-delay:0.6s" x="49" y="32" width="6" height="16" rx="2" fill="#5EEAD4"/>
+              <!-- 覺察箭頭 -->
+              <g class="svg-slide-x">
+                <line x1="76" y1="38" x2="112" y2="38" stroke="#0D9488" stroke-width="2.5" stroke-linecap="round"/>
+                <polyline points="106,32 114,38 106,44" fill="none" stroke="#0D9488" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+              </g>
+              <!-- 自主權盾牌 -->
+              <path class="svg-pulse-soft" d="M162 16 L192 25 V40 C192 52 178 60 162 64 C146 60 132 52 132 40 V25 Z" fill="#0D9488"/>
+              <text x="162" y="42" font-size="10" font-weight="900" fill="#FFFFFF" text-anchor="middle">自主權</text>
+            </svg>
             <p style="font-size:15.5px; line-height:1.6;">看清平臺大數據與演算法的「權力與資訊不對等」，奪回個體自主權（Agency）。</p>
           </div>
         </div>
@@ -1674,6 +1988,40 @@
               <li><i class="fa-solid fa-quote-left" style="color:var(--coral);"></i><span><strong>「我知道家裡已經有類似的東西……」</strong></span></li>
               <li><i class="fa-solid fa-cart-shopping" style="color:var(--coral);"></i><span>「可是看到『限時倒數』、『全網熱銷』、『下殺 2 折』，腦袋就突然一片空白，回過神來已經結帳了！」</span></li>
             </ul>
+            <!-- 日常困境：理智斷線瞬間結帳動畫示意 -->
+            <svg viewBox="0 0 460 164" xmlns="http://www.w3.org/2000/svg" style="width:100%; height:auto; flex-shrink:0; display:block; margin-top:auto; background:#FFFFFF; border:1.5px solid #FECDD3; border-radius:14px;" aria-label="限時促銷導致理智斷線並瞬間結帳動畫示意">
+              <!-- 左：原本理智聲音 -->
+              <rect x="14" y="20" width="124" height="82" rx="14" fill="#F1F5F9" stroke="#94A3B8" stroke-width="1.6"/>
+              <text x="76" y="49" font-size="13.5" font-weight="900" fill="#334155" text-anchor="middle">理智小聲音</text>
+              <text x="76" y="71" font-size="12" font-weight="700" fill="#64748B" text-anchor="middle">可能是業配…</text>
+              <text x="76" y="88" font-size="12" font-weight="700" fill="#64748B" text-anchor="middle">家裡有類似的</text>
+              <text x="76" y="136" font-size="13" font-weight="900" fill="#475569" text-anchor="middle">① 原本有警覺</text>
+
+              <!-- 中：誘惑轟炸 -->
+              <g class="svg-sway">
+                <rect x="158" y="20" width="114" height="32" rx="16" fill="#F43F5E"/>
+                <text x="215" y="41" font-size="13" font-weight="900" fill="#FFFFFF" text-anchor="middle"><tspan class="svg-fa">&#xf017;</tspan> 限時倒數</text>
+              </g>
+              <g class="svg-pulse-soft">
+                <rect x="152" y="64" width="126" height="34" rx="17" fill="#F59E0B"/>
+                <text x="215" y="86" font-size="13" font-weight="900" fill="#FFFFFF" text-anchor="middle"><tspan class="svg-fa">&#xf06d;</tspan> 全網熱銷 2折</text>
+              </g>
+              <text x="215" y="136" font-size="13" font-weight="900" fill="#E11D48" text-anchor="middle">② 話術連環轟炸</text>
+
+              <!-- 流動箭頭 -->
+              <g class="svg-slide-x">
+                <line x1="284" y1="60" x2="312" y2="60" stroke="#F43F5E" stroke-width="3.5" stroke-linecap="round"/>
+                <polyline points="306,52 316,60 306,68" fill="none" stroke="#F43F5E" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+              </g>
+
+              <!-- 右：腦袋空白、自動結帳 -->
+              <circle class="svg-breathe" cx="386" cy="61" r="42" fill="#FFE4E6" opacity="0.85"/>
+              <rect x="328" y="20" width="118" height="82" rx="14" fill="#FFF1F2" stroke="#F43F5E" stroke-width="2"/>
+              <text x="387" y="48" font-size="13.5" font-weight="900" fill="#E11D48" text-anchor="middle"><tspan class="svg-fa">&#xf0e7;</tspan> 腦袋一片空白</text>
+              <rect x="342" y="61" width="90" height="26" rx="13" fill="#F43F5E"/>
+              <text x="387" y="79" font-size="12.5" font-weight="900" fill="#FFFFFF" text-anchor="middle">已立即結帳！</text>
+              <text x="387" y="136" font-size="13" font-weight="900" fill="#E11D48" text-anchor="middle">③ 回神已下單</text>
+            </svg>
           </div>
 
           <div class="card tint-teal">
@@ -2036,28 +2384,151 @@
 
         <div class="grid-asymmetric-right">
           <div class="card top-teal">
-            <h3 class="card-title"><i class="fa-solid fa-bullseye" style="color:var(--teal);"></i> 第二節核心收穫</h3>
+            <h3 class="card-title" style="color:var(--teal);"><i class="fa-solid fa-bullseye" style="color:var(--teal);"></i> 第二節核心收穫</h3>
             <ul class="list-clean" style="font-size:15.5px; gap:14px;">
               <li><i class="fa-solid fa-check" style="color:var(--teal);"></i><span>看穿稀缺、從眾、錨定三大行銷話術</span></li>
               <li><i class="fa-solid fa-check" style="color:var(--teal);"></i><span>學會用幽默「破解咒語」瞬間清醒</span></li>
               <li><i class="fa-solid fa-check" style="color:var(--teal);"></i><span>實戰 STOP 技巧幫衝動踩煞車</span></li>
               <li><i class="fa-solid fa-check" style="color:var(--teal);"></i><span style="color:var(--teal); font-weight:700;">寫下專屬 If-Then 防火牆，將意志力轉化為自動化行動</span></li>
             </ul>
+            <div class="card tint-teal" style="box-shadow:none; margin-top:auto; padding:14px 16px;">
+              <div style="font-size:14px; font-weight:800; color:var(--teal);"><i class="fa-solid fa-lightbulb"></i> 課後翻轉預習任務（下節快答必考！）</div>
+              <p style="font-size:14px; line-height:1.55; color:var(--navy);">請於下節公民課前詳閱右方<strong>「3 分鐘微課圖卡」</strong>，掌握《消保法》第 19 條三大核心，帶著法律盾牌來實戰！</p>
+            </div>
           </div>
 
-          <div class="card dark-card" style="border:2px solid var(--blue);">
-            <div><span class="badge badge-blue"><i class="fa-solid fa-tv"></i> 課後翻轉微課任務</span></div>
-            <h3 class="card-title" style="font-size:21px;">教育部因材網｜3 分鐘微課圖卡</h3>
-            <p style="font-size:14.5px; font-weight:700; color:#93C5FD;">主題：《消費者保護法》第 19 條通訊交易解密</p>
-            <div class="card dark-card" style="background:#0F172A; padding:14px;">
-              <div style="font-size:14px; font-weight:800; color:var(--amber);">預習三大重點（下節課互動快答必考！）：</div>
-              <ul class="list-clean" style="font-size:14px;">
-                <li><i class="fa-solid fa-1" style="color:#38BDF8;"></i><span>「七日猶豫期」的真正法律意涵（是試用期嗎？）</span></li>
-                <li><i class="fa-solid fa-2" style="color:#38BDF8;"></i><span>合理例外情事的法定前提：須經「企業經營者事先告知」</span></li>
-                <li><i class="fa-solid fa-3" style="color:#38BDF8;"></i><span>「個人衛生用品」的法律認定（拆封耳機算嗎？）</span></li>
-              </ul>
+          <div class="card dark-card" style="border:2px solid var(--blue); gap:12px;">
+            <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px;">
+              <span class="badge badge-blue"><i class="fa-solid fa-tv"></i> 課後翻轉微課任務</span>
+              <span style="font-size:13.5px; font-weight:700; color:#93C5FD;">《消費者保護法》第 19 條通訊交易解密</span>
             </div>
-            <p style="font-size:14px; font-weight:700; color:var(--teal);"><i class="fa-solid fa-lightbulb"></i> 請於下節公民課前完成觀看，帶著法律盾牌來實戰！</p>
+            <h3 class="card-title" style="font-size:21px;">3 分鐘微課圖卡</h3>
+
+            <!-- 互動式 3 分鐘微課知識圖卡播放器 -->
+            <div class="microcard-deck" id="microcard-deck">
+              <div class="microcard-topbar">
+                <div class="microcard-tabs" role="tablist" aria-label="微課圖卡切換">
+                  <button class="microcard-tab active" data-card="0"><i class="fa-solid fa-calendar-check"></i> 01 猶豫期</button>
+                  <button class="microcard-tab" data-card="1"><i class="fa-solid fa-bullhorn"></i> 02 事先告知</button>
+                  <button class="microcard-tab" data-card="2"><i class="fa-solid fa-headphones"></i> 03 衛生用品</button>
+                </div>
+                <div class="microcard-nav">
+                  <button class="microcard-btn" id="mc-prev" title="上一張圖卡"><i class="fa-solid fa-chevron-left"></i></button>
+                  <button class="microcard-btn" id="mc-toggle" title="暫停/自動輪播"><i class="fa-solid fa-pause"></i></button>
+                  <button class="microcard-btn" id="mc-next" title="下一張圖卡"><i class="fa-solid fa-chevron-right"></i></button>
+                </div>
+              </div>
+              <div class="microcard-progress-track">
+                <div class="microcard-progress-bar" id="mc-progress"></div>
+              </div>
+
+              <!-- 圖卡 1：七日猶豫期 -->
+              <div class="microcard-slide active" style="border-color:#38BDF8;">
+                <div style="display:flex; align-items:center; justify-content:space-between; gap:8px;">
+                  <span style="font-size:17px; font-weight:900; color:#E0F2FE;"><i class="fa-solid fa-scale-balanced" style="color:#38BDF8;"></i> 1. 七日猶豫期：鑑賞 ≠ 免費試用</span>
+                  <span class="badge" style="background:#0284C7; color:#FFFFFF; font-size:11.5px;">圖卡 1 / 3</span>
+                </div>
+                <svg viewBox="0 0 480 148" xmlns="http://www.w3.org/2000/svg" style="width:100%; height:auto; flex-shrink:0; display:block; background:#0B1120; border-radius:10px; border:1px solid #1E293B;" aria-label="七日猶豫期鑑賞非試用動畫插圖">
+                  <!-- 左：檢查外觀 OK -->
+                  <rect x="16" y="16" width="184" height="116" rx="12" fill="#0F172A" stroke="#10B981" stroke-width="1.8"/>
+                  <text class="svg-fa" x="54" y="64" font-size="30" fill="#34D399" text-anchor="middle">&#xf49e;</text>
+                  <g class="svg-sway">
+                    <circle cx="88" cy="52" r="18" fill="#10B981" fill-opacity="0.2" stroke="#34D399" stroke-width="2"/>
+                    <text class="svg-fa" x="88" y="58" font-size="16" fill="#6EE7B7" text-anchor="middle">&#xf002;</text>
+                  </g>
+                  <text x="148" y="56" font-size="14" font-weight="900" fill="#6EE7B7" text-anchor="middle"><tspan class="svg-fa">&#xf00c;</tspan> 檢查外觀</text>
+                  <rect x="34" y="88" width="148" height="28" rx="8" fill="#064E3B"/>
+                  <text x="108" y="106" font-size="12" font-weight="800" fill="#A7F3D0" text-anchor="middle">7 日內可無條件退貨</text>
+
+                  <!-- 中間：不等於脈動符號 -->
+                  <circle class="svg-pulse-soft" cx="240" cy="74" r="22" fill="#F59E0B" fill-opacity="0.22"/>
+                  <text class="svg-pulse-soft" x="240" y="83" font-size="28" font-weight="900" fill="#FBBF24" text-anchor="middle">≠</text>
+
+                  <!-- 右：試穿外出扣整新費 -->
+                  <rect x="280" y="16" width="184" height="116" rx="12" fill="#0F172A" stroke="#F43F5E" stroke-width="1.8"/>
+                  <g class="svg-sway">
+                    <text class="svg-fa" x="328" y="64" font-size="28" fill="#FB7185" text-anchor="middle">&#xf553;</text>
+                  </g>
+                  <text x="404" y="56" font-size="14" font-weight="900" fill="#FDA4AF" text-anchor="middle"><tspan class="svg-fa">&#xf00d;</tspan> 穿出門7天</text>
+                  <rect x="298" y="88" width="148" height="28" rx="8" fill="#881337"/>
+                  <text x="372" y="106" font-size="12" font-weight="800" fill="#FECDD3" text-anchor="middle">污損可請求「整新費」</text>
+                </svg>
+                <p style="font-size:14.5px; color:#CBD5E1; line-height:1.5;">
+                  <strong style="color:#38BDF8;">關鍵法理：</strong>拆封僅限「檢查商品之必要」（消保法施行細則 §17），如同在實體店面檢視，過度使用賣家可依《民法》請求整新補償。
+                </p>
+              </div>
+
+              <!-- 圖卡 2：合理例外情事 -->
+              <div class="microcard-slide" style="border-color:#F59E0B;">
+                <div style="display:flex; align-items:center; justify-content:space-between; gap:8px;">
+                  <span style="font-size:17px; font-weight:900; color:#FEF3C7;"><i class="fa-solid fa-bullhorn" style="color:#FBBF24;"></i> 2. 合理例外：須經企業「事先告知」</span>
+                  <span class="badge" style="background:#D97706; color:#FFFFFF; font-size:11.5px;">圖卡 2 / 3</span>
+                </div>
+                <svg viewBox="0 0 480 148" xmlns="http://www.w3.org/2000/svg" style="width:100%; height:auto; flex-shrink:0; display:block; background:#0B1120; border-radius:10px; border:1px solid #1E293B;" aria-label="合理例外須事先告知動畫插圖">
+                  <!-- 左：賣家大聲公與聲波 -->
+                  <circle class="svg-breathe" cx="62" cy="74" r="36" fill="#F59E0B" fill-opacity="0.16"/>
+                  <circle class="svg-pulse-soft" cx="62" cy="74" r="24" fill="#F59E0B" fill-opacity="0.28"/>
+                  <text class="svg-fa" x="62" y="83" font-size="28" fill="#FBBF24" text-anchor="middle">&#xf0a1;</text>
+                  <text x="62" y="126" font-size="12" font-weight="800" fill="#FDE68A" text-anchor="middle">賣家事先告知</text>
+
+                  <!-- 中：三大例外類型 -->
+                  <g class="svg-slide-x">
+                    <line x1="104" y1="74" x2="132" y2="74" stroke="#FBBF24" stroke-width="3" stroke-linecap="round"/>
+                    <polyline points="126,67 135,74 126,81" fill="none" stroke="#FBBF24" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                  </g>
+                  <rect x="142" y="18" width="128" height="32" rx="8" fill="#1E293B" stroke="#F59E0B" stroke-width="1.2"/>
+                  <text x="206" y="39" font-size="12.5" font-weight="800" fill="#FEF3C7" text-anchor="middle"><tspan class="svg-fa">&#xf5d1;</tspan> 生鮮易腐敗品</text>
+                  <rect x="142" y="58" width="128" height="32" rx="8" fill="#1E293B" stroke="#F59E0B" stroke-width="1.2"/>
+                  <text x="206" y="79" font-size="12.5" font-weight="800" fill="#FEF3C7" text-anchor="middle"><tspan class="svg-fa">&#xf55b;</tspan> 客製化給付商品</text>
+                  <rect x="142" y="98" width="128" height="32" rx="8" fill="#1E293B" stroke="#F59E0B" stroke-width="1.2"/>
+                  <text x="206" y="119" font-size="12.5" font-weight="800" fill="#FEF3C7" text-anchor="middle"><tspan class="svg-fa">&#xf1c9;</tspan> 拆封數位內容</text>
+
+                  <!-- 右：有告知 vs 未告知對比 -->
+                  <rect x="288" y="20" width="176" height="48" rx="10" fill="#064E3B" stroke="#10B981" stroke-width="1.5"/>
+                  <text x="376" y="40" font-size="12.5" font-weight="900" fill="#6EE7B7" text-anchor="middle"><tspan class="svg-fa">&#xf00c;</tspan> 結帳前有明確告知</text>
+                  <text x="376" y="57" font-size="11.5" font-weight="700" fill="#A7F3D0" text-anchor="middle">依法排除 7 日退貨</text>
+                  <rect class="svg-sway" x="288" y="80" width="176" height="48" rx="10" fill="#4C0519" stroke="#F43F5E" stroke-width="1.5"/>
+                  <text x="376" y="100" font-size="12.5" font-weight="900" fill="#FDA4AF" text-anchor="middle"><tspan class="svg-fa">&#xf00d;</tspan> 賣家沒事先告知</text>
+                  <text x="376" y="117" font-size="11.5" font-weight="700" fill="#FECDD3" text-anchor="middle">例外不成立！照樣可退</text>
+                </svg>
+                <p style="font-size:14.5px; color:#CBD5E1; line-height:1.5;">
+                  <strong style="color:#FBBF24;">關鍵前提：</strong>就算商品屬於法定例外項目，若賣家未在購買前「明確告知」，消費者依然保有 7 日無條件解除權！
+                </p>
+              </div>
+
+              <!-- 圖卡 3：個人衛生用品 -->
+              <div class="microcard-slide" style="border-color:#FB7185;">
+                <div style="display:flex; align-items:center; justify-content:space-between; gap:8px;">
+                  <span style="font-size:17px; font-weight:900; color:#FFE4E6;"><i class="fa-solid fa-headphones" style="color:#FB7185;"></i> 3. 個人衛生用品：拆封耳機算嗎？</span>
+                  <span class="badge" style="background:#E11D48; color:#FFFFFF; font-size:11.5px;">圖卡 3 / 3</span>
+                </div>
+                <svg viewBox="0 0 480 148" xmlns="http://www.w3.org/2000/svg" style="width:100%; height:auto; flex-shrink:0; display:block; background:#0B1120; border-radius:10px; border:1px solid #1E293B;" aria-label="個人衛生用品與藍牙耳機認定對比動畫插圖">
+                  <!-- 左：貼身內衣褲 -->
+                  <rect x="16" y="16" width="196" height="116" rx="12" fill="#0F172A" stroke="#FB7185" stroke-width="1.8"/>
+                  <text class="svg-fa" x="62" y="64" font-size="28" fill="#FB7185" text-anchor="middle">&#xf553;</text>
+                  <text x="144" y="48" font-size="14" font-weight="900" fill="#FFE4E6" text-anchor="middle">貼身內衣褲</text>
+                  <text x="144" y="68" font-size="12" font-weight="700" fill="#FDA4AF" text-anchor="middle">屬個人衛生用品</text>
+                  <rect x="32" y="88" width="164" height="28" rx="8" fill="#881337"/>
+                  <text x="114" y="106" font-size="12" font-weight="800" fill="#FECDD3" text-anchor="middle">有告知＋拆封 → 不可退</text>
+
+                  <!-- 中間法律判斷放大鏡 -->
+                  <circle class="svg-pulse-soft" cx="240" cy="74" r="22" fill="#38BDF8" fill-opacity="0.2"/>
+                  <text class="svg-fa" x="240" y="83" font-size="24" fill="#38BDF8" text-anchor="middle">&#xf24e;</text>
+
+                  <!-- 右：藍牙耳機 -->
+                  <rect x="268" y="16" width="196" height="116" rx="12" fill="#0F172A" stroke="#2DD4BF" stroke-width="1.8"/>
+                  <circle class="svg-breathe" cx="314" cy="54" r="22" fill="#14B8A6" fill-opacity="0.2"/>
+                  <text class="svg-fa" x="314" y="64" font-size="28" fill="#2DD4BF" text-anchor="middle">&#xf025;</text>
+                  <text x="396" y="48" font-size="14" font-weight="900" fill="#CCFBF1" text-anchor="middle">藍牙耳機</text>
+                  <text x="396" y="68" font-size="12" font-weight="700" fill="#5EEAD4" text-anchor="middle">非個人衛生用品</text>
+                  <rect x="284" y="88" width="164" height="28" rx="8" fill="#134E4A"/>
+                  <text x="366" y="106" font-size="12" font-weight="800" fill="#99F6E4" text-anchor="middle"><tspan class="svg-fa">&#xf00c;</tspan> 拆封測試功能仍可退</text>
+                </svg>
+                <p style="font-size:14.5px; color:#CBD5E1; line-height:1.5;">
+                  <strong style="color:#FB7185;">實務見解：</strong>貼身衣物、刮鬍刀拆封即影響衛生；但主管機關原則上認「耳機」非個人衛生用品，拆封檢查音質不得隨意拒退！
+                </p>
+              </div>
+            </div>
           </div>
         </div>
       </div>
@@ -2128,7 +2599,7 @@
             <div><span class="badge badge-coral"><i class="fa-solid fa-box-open"></i> 網購踩雷現場</span></div>
             <h3 style="font-size:19px; font-weight:800; line-height:1.35;">照片是帥氣長版大衣，<br/>收貨竟變寵物迷你衣？！</h3>
             <!-- 拆箱踩雷情境動畫 SVG -->
-            <svg viewBox="0 0 260 115" xmlns="http://www.w3.org/2000/svg" style="width:100%; border-radius:10px; background:#0F172A;" aria-label="拆箱踩雷動畫">
+            <svg viewBox="0 0 260 115" xmlns="http://www.w3.org/2000/svg" style="width:100%; height:auto; flex-shrink:0; display:block; border-radius:10px; background:#0F172A;" aria-label="拆箱踩雷動畫">
               <rect width="260" height="115" fill="#0F172A"/>
               <rect x="20" y="20" width="76" height="72" rx="8" fill="#1E293B" stroke="#38BDF8" stroke-width="1.5"/>
               <text x="58" y="36" font-size="9" fill="#93C5FD" text-anchor="middle">賣場美照</text>
@@ -2182,42 +2653,81 @@
       </div>
     </section>
 
-    <!-- ==================== P19：快問快答解答揭曉 ==================== -->
-    <section class="slide" data-title="第三節：快問快答詳解">
+    <!-- ==================== P19：實戰決策圖卡（取代重複純文字） ==================== -->
+    <section class="slide" data-title="第三節：網購踩雷實戰判斷">
       <div class="slide-accent-top accent-blue"></div>
       <div class="slide-inner">
         <div class="slide-header">
           <div class="header-meta">
-            <span class="badge badge-blue"><i class="fa-solid fa-gavel"></i> 第三節｜解答揭曉</span>
+            <span class="badge badge-blue"><i class="fa-solid fa-gavel"></i> 第三節｜法律實戰判斷</span>
           </div>
-          <h2 class="slide-title">快問快答揭曉：破解三大網購法律迷思</h2>
-          <p class="slide-subtitle">核對你的法律直覺，掌握精準的法條依據！</p>
+          <h2 class="slide-title">網購踩雷怎麼退？三步驟看懂「消保法 × 民法」雙軌保障</h2>
+          <p class="slide-subtitle">不再死背條文！遇到消費爭議時，依序檢查這三個關鍵問題</p>
         </div>
 
-        <div style="display:flex; flex-direction:column; gap:14px;">
-          <div class="card tint-blue" style="padding:16px 20px;">
-            <div class="card-title" style="color:var(--blue);"><i class="fa-solid fa-circle-xmark" style="color:var(--coral);"></i> A1｜不可以（猶豫期 ≠ 試用期）</div>
-            <ul class="list-clean" style="font-size:14.5px;">
-              <li><i class="fa-solid fa-angle-right" style="color:var(--blue);"></i><span>拆封僅限「檢查商品之必要」（消費者保護法施行細則 §17），如同在實體店面檢視。</span></li>
-              <li><i class="fa-solid fa-angle-right" style="color:var(--blue);"></i><span>若穿著外出、過度使用導致髒污貶值，雖解除權不消滅，但賣家可依《民法》§259 第 6 款請求「整新費 / 折價補償」。</span></li>
-            </ul>
+        <div class="grid-3">
+          <!-- 步驟 1：七日猶豫期 -->
+          <div class="card top-blue">
+            <div><span class="badge badge-blue">判斷 01｜一般商品</span></div>
+            <h3 class="card-title" style="color:var(--blue);"><i class="fa-solid fa-calendar-check"></i> 7 天內能無條件退？</h3>
+            <svg viewBox="0 0 260 118" xmlns="http://www.w3.org/2000/svg" style="width:100%; height:auto; flex-shrink:0; display:block; background:#EFF6FF; border:1px solid #BFDBFE; border-radius:10px;" aria-label="七日猶豫期檢查非試用動畫示意">
+              <rect x="18" y="20" width="66" height="62" rx="10" fill="#2563EB"/>
+              <text x="51" y="48" font-size="18" font-weight="900" fill="#FFFFFF" text-anchor="middle">7 日</text>
+              <text x="51" y="68" font-size="10.5" font-weight="700" fill="#DBEAFE" text-anchor="middle">猶豫期內</text>
+              <g class="svg-slide-x">
+                <line x1="94" y1="51" x2="124" y2="51" stroke="#2563EB" stroke-width="3" stroke-linecap="round"/>
+                <polyline points="118,44 126,51 118,58" fill="none" stroke="#2563EB" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+              </g>
+              <rect x="136" y="18" width="108" height="30" rx="8" fill="#FFFFFF" stroke="#0D9488" stroke-width="1.5"/>
+              <text x="190" y="37" font-size="11.5" font-weight="900" fill="#0F766E" text-anchor="middle"><tspan class="svg-fa">&#xf00c;</tspan> 僅檢查外觀</text>
+              <rect class="svg-sway" x="136" y="56" width="108" height="30" rx="8" fill="#FFF1F2" stroke="#F43F5E" stroke-width="1.5"/>
+              <text x="190" y="75" font-size="11.5" font-weight="900" fill="#E11D48" text-anchor="middle"><tspan class="svg-fa">&#xf00d;</tspan> 當成試用穿出門</text>
+              <text x="130" y="106" font-size="10.5" font-weight="800" fill="#1E40AF" text-anchor="middle">《消保法》§19 施行細則 §17</text>
+            </svg>
+            <p style="font-size:14.5px; line-height:1.55;"><strong>猶豫期 ≠ 試用期！</strong>拆封僅限「檢查必要」；若過度使用弄髒，賣家可依《民法》§259 請求<strong>整新費</strong>。</p>
           </div>
 
-          <div class="card tint-teal" style="padding:16px 20px;">
-            <div class="card-title" style="color:var(--teal);"><i class="fa-solid fa-triangle-exclamation" style="color:var(--amber);"></i> A2｜視商品而定，且須「企業事先告知」！</div>
-            <ul class="list-clean" style="font-size:14.5px;">
-              <li><i class="fa-solid fa-angle-right" style="color:var(--teal);"></i><span><strong>內衣褲（個人衛生用品）：</strong>若賣家已「事先告知」且經拆封，依法排除七日無條件退貨（但有瑕疵仍可主張民法擔保）。</span></li>
-              <li><i class="fa-solid fa-angle-right" style="color:var(--teal);"></i><span><strong>藍牙耳機：</strong>主管機關原則上不認屬個人衛生用品！拆封僅為功能檢查，業者不得隨意拒退；若有雜音瑕疵更受民法保障。</span></li>
-            </ul>
+          <!-- 步驟 2：合理例外與事先告知 -->
+          <div class="card top-teal">
+            <div><span class="badge badge-teal">判斷 02｜例外商品</span></div>
+            <h3 class="card-title" style="color:var(--teal);"><i class="fa-solid fa-bullhorn"></i> 賣家有「事先告知」嗎？</h3>
+            <svg viewBox="0 0 260 118" xmlns="http://www.w3.org/2000/svg" style="width:100%; height:auto; flex-shrink:0; display:block; background:#F0FDFA; border:1px solid #99F6E4; border-radius:10px;" aria-label="合理例外須事先告知動畫示意">
+              <circle class="svg-pulse-soft" cx="50" cy="50" r="26" fill="#0D9488" opacity="0.18"/>
+              <rect x="22" y="26" width="56" height="48" rx="10" fill="#0D9488"/>
+              <text x="50" y="48" font-size="12" font-weight="900" fill="#FFFFFF" text-anchor="middle">事先</text>
+              <text x="50" y="64" font-size="12" font-weight="900" fill="#CCFBF1" text-anchor="middle">告知?</text>
+              <rect x="94" y="18" width="150" height="30" rx="8" fill="#FFFFFF" stroke="#0D9488" stroke-width="1.5"/>
+              <text x="169" y="37" font-size="11.5" font-weight="800" fill="#0F766E" text-anchor="middle">內衣褲(已告知拆封) → 不可退</text>
+              <rect x="94" y="56" width="150" height="30" rx="8" fill="#FEF3C7" stroke="#F59E0B" stroke-width="1.5"/>
+              <text x="169" y="75" font-size="11.5" font-weight="800" fill="#B45309" text-anchor="middle">藍牙耳機(非衛生品) → 可檢退</text>
+              <text x="130" y="106" font-size="10.5" font-weight="800" fill="#0F766E" text-anchor="middle">未提前告知＝例外不成立</text>
+            </svg>
+            <p style="font-size:14.5px; line-height:1.55;">生鮮、客製化、已拆封個人衛生用品須經<strong>「事先告知」</strong>才排除 7 日退貨；藍牙耳機原則上不屬衛生用品。</p>
           </div>
 
-          <div class="card tint-amber" style="padding:16px 20px;">
-            <div class="card-title" style="color:var(--amber);"><i class="fa-solid fa-scale-balanced" style="color:var(--amber);"></i> A3｜單純反悔不可退，但「有瑕疵」仍可換！</div>
-            <ul class="list-clean" style="font-size:14.5px;">
-              <li><i class="fa-solid fa-angle-right" style="color:var(--amber);"></i><span>量身訂製繡姓名班服屬「客製化給付」，且賣家已「事先告知」，依法排除七日解除權。</span></li>
-              <li><i class="fa-solid fa-angle-right" style="color:var(--amber);"></i><span><strong>關鍵轉折：</strong>若班服本身有縫線脫落、尺寸做錯等「瑕疵」，小明仍可依《民法》物之瑕疵擔保請求修補或換新品！</span></li>
-            </ul>
+          <!-- 步驟 3：物之瑕疵擔保 -->
+          <div class="card top-amber">
+            <div><span class="badge badge-amber">判斷 03｜收到瑕疵</span></div>
+            <h3 class="card-title" style="color:var(--amber);"><i class="fa-solid fa-shield-halved"></i> 商品本身「有瑕疵」？</h3>
+            <svg viewBox="0 0 260 118" xmlns="http://www.w3.org/2000/svg" style="width:100%; height:auto; flex-shrink:0; display:block; background:#FFFBEB; border:1px solid #FDE68A; border-radius:10px;" aria-label="民法物之瑕疵擔保動畫示意">
+              <rect x="16" y="22" width="96" height="58" rx="10" fill="#FFFFFF" stroke="#F59E0B" stroke-width="1.5"/>
+              <text x="64" y="45" font-size="11.5" font-weight="900" fill="#B45309" text-anchor="middle">客製班服繡錯</text>
+              <text x="64" y="64" font-size="11" font-weight="700" fill="#64748B" text-anchor="middle">縫線脫落 / 破損</text>
+              <g class="svg-slide-x">
+                <line x1="118" y1="51" x2="144" y2="51" stroke="#D97706" stroke-width="3" stroke-linecap="round"/>
+                <polyline points="138,44 146,51 138,58" fill="none" stroke="#D97706" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+              </g>
+              <path class="svg-pulse-soft" d="M200 18 L242 29 V48 C242 64 224 76 200 82 C176 76 158 64 158 48 V29 Z" fill="#D97706"/>
+              <text x="200" y="48" font-size="11.5" font-weight="900" fill="#FFFFFF" text-anchor="middle">民法 §354</text>
+              <text x="200" y="63" font-size="10.5" font-weight="800" fill="#FEF3C7" text-anchor="middle">修補 / 換新</text>
+              <text x="130" y="106" font-size="10.5" font-weight="800" fill="#B45309" text-anchor="middle">就算客製或過7天，有瑕疵仍受保障!</text>
+            </svg>
+            <p style="font-size:14.5px; line-height:1.55;"><strong>單純反悔不可退，但有瑕疵仍可換！</strong>只要商品本身有品質瑕疵，皆可依《民法》物之瑕疵擔保請求修補或換新。</p>
           </div>
+        </div>
+
+        <div class="banner banner-navy" style="justify-content:center; text-align:center;">
+          <span><i class="fa-solid fa-key" style="color:var(--amber);"></i> <strong>老師講解黃金口訣：</strong>反悔看《消保法》§19（7 天＋有無事先告知）｜瑕疵看《民法》§354（修補換新不受 7 天限制）！</span>
         </div>
       </div>
     </section>
@@ -2432,7 +2942,7 @@
             <ul class="list-clean">
               <li><i class="fa-solid fa-check" style="color:var(--teal);"></i><span><strong>消費者任務：</strong>全程不使用情緒化攻擊字眼，完整運用「客觀事實＋我訊息＋法律依據」三步驟。</span></li>
               <li><i class="fa-solid fa-handshake" style="color:var(--teal);"></i><span><strong>實戰目標：</strong>展現尊重與堅定立場，促成客服積極協助解決問題！</span></li>
-              <li><i class="fa-solid fa-star" style="color:var(--teal);"></i><span style="color:var(--teal); font-weight:700;">★ 本回合與覆盤表現列入立體化評量！</span></li>
+              <li><i class="fa-solid fa-star" style="color:var(--teal);"></i><span style="color:var(--teal); font-weight:700;">本回合與覆盤表現列入立體化評量！</span></li>
             </ul>
           </div>
         </div>
@@ -2626,6 +3136,10 @@
     <div class="footer-copy">
       <i class="fa-solid fa-shield-cat" style="color:var(--teal);"></i>
       <span>Copyright © Liyuchiutiger Gongminshen</span>
+      <a class="footer-fb-link" href="https://www.facebook.com/happyliyuchilltiger/" target="_blank" rel="noopener noreferrer" title="FB粉絲專頁：快樂鯉魚秋老虎" aria-label="FB粉絲專頁：快樂鯉魚秋老虎">
+        <i class="fa-brands fa-facebook"></i>
+        <span>快樂鯉魚秋老虎</span>
+      </a>
     </div>
     <div class="footer-nav">
       <button class="nav-btn" id="btn-prev" title="上一頁 (←)">
@@ -3020,6 +3534,89 @@
             });
           });
         });
+      }
+
+      // === 第 16 頁 3 分鐘微課知識圖卡輪播控制 ===
+      const mcDeck = document.getElementById('microcard-deck');
+      if (mcDeck) {
+        const mcTabs = Array.from(mcDeck.querySelectorAll('.microcard-tab'));
+        const mcSlides = Array.from(mcDeck.querySelectorAll('.microcard-slide'));
+        const mcPrev = document.getElementById('mc-prev');
+        const mcNext = document.getElementById('mc-next');
+        const mcToggle = document.getElementById('mc-toggle');
+        const mcProgress = document.getElementById('mc-progress');
+        let mcIdx = 0;
+        let mcPaused = false;
+        let mcTimer = null;
+
+        function resetMcProgress() {
+          if (!mcProgress) return;
+          mcProgress.style.animation = 'none';
+          void mcProgress.offsetWidth;
+          mcProgress.style.animation = '';
+        }
+
+        function showMicroCard(idx) {
+          mcIdx = (idx + mcSlides.length) % mcSlides.length;
+          mcTabs.forEach((t, i) => t.classList.toggle('active', i === mcIdx));
+          mcSlides.forEach((s, i) => s.classList.toggle('active', i === mcIdx));
+          resetMcProgress();
+        }
+
+        function startMcTimer() {
+          clearInterval(mcTimer);
+          if (mcPaused) return;
+          mcTimer = setInterval(() => {
+            showMicroCard(mcIdx + 1);
+          }, 5500);
+        }
+
+        mcTabs.forEach((tab) => {
+          tab.addEventListener('click', () => {
+            showMicroCard(Number(tab.dataset.card));
+            startMcTimer();
+          });
+        });
+
+        if (mcPrev) {
+          mcPrev.addEventListener('click', () => {
+            showMicroCard(mcIdx - 1);
+            startMcTimer();
+          });
+        }
+        if (mcNext) {
+          mcNext.addEventListener('click', () => {
+            showMicroCard(mcIdx + 1);
+            startMcTimer();
+          });
+        }
+        if (mcToggle) {
+          mcToggle.addEventListener('click', () => {
+            mcPaused = !mcPaused;
+            mcDeck.classList.toggle('paused', mcPaused);
+            mcToggle.querySelector('i').className = mcPaused ? 'fa-solid fa-play' : 'fa-solid fa-pause';
+            if (mcPaused) {
+              clearInterval(mcTimer);
+            } else {
+              startMcTimer();
+            }
+          });
+        }
+
+        mcDeck.addEventListener('mouseenter', () => {
+          if (!mcPaused) {
+            mcDeck.classList.add('paused');
+            clearInterval(mcTimer);
+          }
+        });
+        mcDeck.addEventListener('mouseleave', () => {
+          if (!mcPaused) {
+            mcDeck.classList.remove('paused');
+            startMcTimer();
+          }
+        });
+
+        startMcTimer();
       }
 
       // 初始化第一頁
